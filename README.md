@@ -14,7 +14,7 @@ Live at [pitchiq.predictivesports.io](https://pitchiq.predictivesports.io)
 | `/privacy` | Privacy Policy URL filed in App Store Connect (required)                |
 | `/terms`   | Terms of Service — linked from the in-app paywall and sign-up screen    |
 | `/parents` | COPPA notice for parents / Adult Sponsors of under-13 players           |
-| `/coaches` | Team plans for coaches; "Start your team" goes to the team console's sign-up |
+| `/coaches` | Team plans for coaches; "Start your team" goes to the team console's sign-up (prod: "Get early access" by email until teams launch) |
 
 This site is the **canonical home for PitchIQ legal documents**. The company site
 (`predictivesports-web`) previously served copies at `/pitchiq/privacy|terms|kids-privacy`;
@@ -46,6 +46,13 @@ The coach buttons point at the team console of the same environment (see
 an "Alpha" banner, `noindex` and a `robots.txt` that blocks crawlers, and buttons that
 go to `https://teams.alpha.predictivesports.io`. `NEXT_PUBLIC_TEAMS_CONSOLE_URL`
 overrides the console, for one running locally.
+
+Prod doesn't link to a console until teams launch there. Until then `TEAMS_LIVE`
+(`src/lib/links.ts`) is off, and the coach buttons read "Get early access" and open
+an email to hello@predictivesports.io (with the visit's `?ref=` in the body). Set
+`NEXT_PUBLIC_TEAMS_LIVE=true` in `.github/workflows/deploy.yml` once the prod
+console, `TEAMS_ENABLED` on the prod API, live Stripe and the AASA file are all in
+place. Alpha is always live.
 
 ## Deployment
 
