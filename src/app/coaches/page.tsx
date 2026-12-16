@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageChrome } from "../_components/PageChrome";
 import { CoachSignupLink } from "../_components/Ref";
+import { LIVE_COACH_SIGNUP_URL, TEAMS_LIVE } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "For Coaches — PitchIQ",
@@ -20,10 +21,15 @@ const PLANS = [
   { name: "Club", players: 60, price: 899 },
 ];
 
+/** The coach buttons. Before teams are live they ask for early access by email. */
+const CTA_LABEL = TEAMS_LIVE ? "Start your team" : "Get early access";
+
 const STEPS = [
   {
     title: "Create your team",
-    body: "Sign up on the web, name your team, and pick a plan for the number of players you carry.",
+    body: TEAMS_LIVE
+      ? "Sign up on the web, name your team, and pick a plan for the number of players you carry."
+      : "Name your team and pick a plan for the number of players you carry. Ask for early access and we’ll tell you when setup opens.",
   },
   {
     title: "Share the code",
@@ -78,7 +84,7 @@ export default function CoachesPage() {
           decisions are improving.
         </p>
         <div className="coach-cta">
-          <CoachSignupLink className="btn-primary">Start your team</CoachSignupLink>
+          <CoachSignupLink signupUrl={LIVE_COACH_SIGNUP_URL} className="btn-primary">{CTA_LABEL}</CoachSignupLink>
           <a className="btn-ghost" href="mailto:hello@predictivesports.io?subject=PitchIQ%20for%20my%20team">
             Talk to us
           </a>
@@ -149,8 +155,10 @@ export default function CoachesPage() {
           ))}
         </div>
         <p className="coach-note">
-          Pay by card through Stripe when you set up your team. Have a promotion
-          code? Enter it at checkout. Running a club with several teams?{" "}
+          {TEAMS_LIVE
+            ? "Pay by card through Stripe when you set up your team. Have a promotion code? Enter it at checkout."
+            : "Team plans launch soon. We’ll email you when you can start."}{" "}
+          Running a club with several teams?{" "}
           <a href="mailto:hello@predictivesports.io?subject=PitchIQ%20for%20our%20club">
             Write to us
           </a>
@@ -177,10 +185,13 @@ export default function CoachesPage() {
       <section className="coach-section coach-final">
         <h2 className="coach-h2">Ready when your team is</h2>
         <p className="coach-sub">
-          Setup takes a few minutes. Players need an iPhone or iPad.
+          {TEAMS_LIVE
+            ? "Setup takes a few minutes."
+            : "Tell us about your team and we’ll set you up when plans launch."}{" "}
+          Players need an iPhone or iPad.
         </p>
         <div className="coach-cta">
-          <CoachSignupLink className="btn-primary">Start your team</CoachSignupLink>
+          <CoachSignupLink signupUrl={LIVE_COACH_SIGNUP_URL} className="btn-primary">{CTA_LABEL}</CoachSignupLink>
         </div>
       </section>
     </PageChrome>

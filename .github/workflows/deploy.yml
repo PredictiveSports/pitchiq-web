@@ -23,6 +23,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # NEXT_PUBLIC_TEAMS_LIVE stays unset on prod, so /coaches asks for early
+      # access by email instead of linking to a team console that isn't there.
+      # Set it to "true" here only once teams launch on prod: the prod console
+      # deployed at teams.predictivesports.io, TEAMS_ENABLED on the prod API,
+      # Stripe live, and the AASA file serving join links. (Alpha is always live.)
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
