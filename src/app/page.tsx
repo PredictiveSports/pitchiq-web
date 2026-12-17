@@ -30,14 +30,10 @@ export default function Home() {
           </p>
 
           <div className="simple-cta">
-            {/* Disabled until the App Store listing is live; swap for an <a> to
-                the product page at launch. A button that looks tappable but does
-                nothing reads as a broken page to App Review. */}
-            <button
+            <a
               className="btn-store"
-              type="button"
-              disabled
-              aria-label="Download on the App Store — coming soon"
+              href="https://apps.apple.com/app/id6783911918"
+              aria-label="Download PitchIQ on the App Store"
             >
               <span className="glyph">
                 <i />
@@ -49,12 +45,12 @@ export default function Home() {
                 <small>Download on the</small>
                 <b>App&nbsp;Store</b>
               </span>
-            </button>
+            </a>
           </div>
 
           <div className="simple-note">
             <span className="dotline" />
-            <span>Coming soon to iPhone &amp; iPad</span>
+            <span>Now on iPhone &amp; iPad</span>
             <span className="dotline" />
           </div>
 
